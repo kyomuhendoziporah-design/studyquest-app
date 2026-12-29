@@ -1,29 +1,18 @@
-import { useState } from 'react';
-import { Button, Text, View } from 'react-native';
+import { ImageBackground, Pressable, Text } from 'react-native';
+import { useRouter } from 'expo-router';
 
-export default function Home() {
-  const [xp, setXp] = useState(0);
-  const [message, setMessage] = useState(''); 
-  const level = Math.floor(xp / 100) + 1;
-
-  function completeQuest() {
-    setXp(xp + 20);
-    setMessage('Quest completed! +20 XP');
-  }
-
-  function Bossfight() {
-    setXp(xp + 50);
-    setMessage('Boss defeated! +50 XP');
-  }
+export default function Opening() {
+  const router = useRouter();
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'black' }}>
-      <Text style={{ fontSize: 34, fontWeight: 'bold', color: 'white' }}>Study Quest ⚔️</Text>
-      <Text style={{ fontSize: 20, color: 'white' }}>Welcome hero</Text>
-      <Text style={{ fontSize: 20, color: 'white' }}>Level: {level}</Text>
-      <Text style={{ fontSize: 16, color: 'white' }}>{message}</Text>
-      <Button title="Complete Quest" color="green" onPress={completeQuest} />
-      <Button title="Boss Fight" color="red" onPress={Bossfight} />
-    </View>
+    <ImageBackground
+      source={require('../../assets/images/opening.png')}
+      resizeMode="cover"
+      style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center' }}
+    >
+      <Pressable onPress={() => router.push('/home')}>
+        <Text style={{ color: 'white', fontSize: 22, marginBottom: 20 }}>Tap to begin</Text>
+      </Pressable>
+    </ImageBackground>
   );
 }
